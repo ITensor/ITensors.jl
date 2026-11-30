@@ -17,7 +17,7 @@ function entropy(s::Spectrum)
     isnothing(eigs_s) &&
         error("Spectrum does not contain any eigenvalues, cannot compute the entropy")
     for p in eigs_s
-        p > 1.0e-13 && (S -= p * log(p))
+        p > 0 && (S -= p * log(p))
     end
     return S
 end
