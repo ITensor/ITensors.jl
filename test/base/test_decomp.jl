@@ -449,6 +449,10 @@ end
         @test entropy(Spectrum([1.0], 0.0)) == 0.0
         @test entropy(Spectrum([0.0], 0.0)) == 0.0
 
+        # A retained Schmidt probability contributes even for a nearly pure state.
+        p = 2.0^-44
+        @test entropy(Spectrum([1 - p, p], 0.0)) ≈ -(1 - p) * log1p(-p) - p * log(p)
+
         @test isnothing(eigs(Spectrum(nothing, 1.0)))
         @test_throws ErrorException entropy(Spectrum(nothing, 1.0))
         @test truncerror(Spectrum(nothing, 1.0)) == 1.0
