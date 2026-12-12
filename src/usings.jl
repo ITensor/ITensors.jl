@@ -9,7 +9,6 @@ using BitIntegers
 using Compat
 using DocStringExtensions
 using Functors
-using IsApprox
 using LinearAlgebra
 using NDTensors
 using NDTensors.RankFactorization: Spectrum, eigs, entropy, truncerror
