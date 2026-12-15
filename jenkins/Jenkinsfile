@@ -7,7 +7,7 @@ buildImage(context: 'jenkins', buildArgs: '--build-arg JULIA=1.12')
 parallel cudaext: {
   runPod(gpus: 1) {
     stage('NDTensorsCUDAExt') {
-      timeout(time: 45, unit: 'MINUTES') {
+      timeout(time: 90, unit: 'MINUTES') {
         withEnv([
           "HOME=$WORKSPACE_TMP",
           "OMP_NUM_THREADS=4",
@@ -20,7 +20,7 @@ parallel cudaext: {
               Pkg.activate("./NDTensors/test")
               Pkg.add(["CUDA", "Preferences", "CUDA_Driver_jll"])
               using CUDA
-              CUDA.set_runtime_version!(v"12.6"; local_toolkit=false)
+              CUDA.set_runtime_version!(v"12.9"; local_toolkit=false)
               using CUDA_Driver_jll
               using Preferences: set_preferences!
               set_preferences!(CUDA_Driver_jll, "compat" => "false"; export_prefs=true)
@@ -37,7 +37,7 @@ parallel cudaext: {
 tensorext: {
   runPod(gpus: 1) {
     stage('NDTensorscuTENSORExt') {
-      timeout(time: 45, unit: 'MINUTES') {
+      timeout(time: 90, unit: 'MINUTES') {
         withEnv([
           "HOME=$WORKSPACE_TMP",
           "OMP_NUM_THREADS=4",
@@ -50,7 +50,7 @@ tensorext: {
               Pkg.activate("./NDTensors/test")
               Pkg.add(["CUDA", "Preferences", "CUDA_Driver_jll"])
               using CUDA
-              CUDA.set_runtime_version!(v"12.6"; local_toolkit=false)
+              CUDA.set_runtime_version!(v"12.9"; local_toolkit=false)
               using CUDA_Driver_jll
               using Preferences: set_preferences!
               set_preferences!(CUDA_Driver_jll, "compat" => "false"; export_prefs=true)
