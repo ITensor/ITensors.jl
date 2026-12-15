@@ -20,7 +20,7 @@ parallel cudaext: {
               Pkg.activate("./NDTensors/test")
               Pkg.add(["CUDA", "Preferences", "CUDA_Driver_jll"])
               using CUDA
-              CUDA.set_runtime_version!(v"12.6"; local_toolkit=false)
+              CUDA.set_runtime_version!(v"12.9"; local_toolkit=false)
               using CUDA_Driver_jll
               using Preferences: set_preferences!
               set_preferences!(CUDA_Driver_jll, "compat" => "false"; export_prefs=true)
@@ -50,7 +50,7 @@ tensorext: {
               Pkg.activate("./NDTensors/test")
               Pkg.add(["CUDA", "Preferences", "CUDA_Driver_jll"])
               using CUDA
-              CUDA.set_runtime_version!(v"12.6"; local_toolkit=false)
+              CUDA.set_runtime_version!(v"12.9"; local_toolkit=false)
               using CUDA_Driver_jll
               using Preferences: set_preferences!
               set_preferences!(CUDA_Driver_jll, "compat" => "false"; export_prefs=true)
