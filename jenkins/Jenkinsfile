@@ -14,8 +14,9 @@ parallel cudaext: {
           "JULIA_NUM_THREADS=4"
         ]) {
           sh 'nvidia-smi'
+          // Match the --check-bounds=yes used by Pkg.test so the test run reuses these precompiled caches.
           sh '''
-            julia -e '
+            julia --check-bounds=yes -e '
               using Pkg: Pkg
               Pkg.activate("./NDTensors/test")
               Pkg.add(["CUDA", "Preferences", "CUDA_Driver_jll"])
@@ -44,8 +45,9 @@ tensorext: {
           "JULIA_NUM_THREADS=4"
         ]) {
           sh 'nvidia-smi'
+          // Match the --check-bounds=yes used by Pkg.test so the test run reuses these precompiled caches.
           sh '''
-            julia -e '
+            julia --check-bounds=yes -e '
               using Pkg: Pkg
               Pkg.activate("./NDTensors/test")
               Pkg.add(["CUDA", "Preferences", "CUDA_Driver_jll"])
