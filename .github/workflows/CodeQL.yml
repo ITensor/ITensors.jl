@@ -14,4 +14,4 @@ permissions:
 jobs:
   codeql:
     name: "CodeQL"
-    uses: "ITensor/ITensorActions/.github/workflows/CodeQL.yml@v2"
+    uses: "ITensor/ITensorActions/.github/workflows/CodeQL.yml@v3"

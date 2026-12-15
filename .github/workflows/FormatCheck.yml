@@ -14,4 +14,4 @@ permissions:
 jobs:
   format-check:
     name: "FormatCheck"
-    uses: "ITensor/ITensorActions/.github/workflows/FormatCheck.yml@v2"
+    uses: "ITensor/ITensorActions/.github/workflows/FormatCheck.yml@v3"

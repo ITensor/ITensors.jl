@@ -15,7 +15,7 @@ permissions:
 jobs:
   documentation:
     name: "Documentation"
-    uses: "ITensor/ITensorActions/.github/workflows/Documentation.yml@v2"
+    uses: "ITensor/ITensorActions/.github/workflows/Documentation.yml@v3"
     with:
       localregistry: "https://github.com/ITensor/ITensorRegistry.git"
     secrets:

@@ -20,7 +20,7 @@ permissions:
 jobs:
   integration-test:
     name: "IntegrationTestNDTensors"
-    uses: "ITensor/ITensorActions/.github/workflows/IntegrationTest.yml@v2"
+    uses: "ITensor/ITensorActions/.github/workflows/IntegrationTest.yml@v3"
     secrets: "inherit"
     with:
       localregistry: "https://github.com/ITensor/ITensorRegistry.git"
