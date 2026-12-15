@@ -15,7 +15,7 @@ permissions:
 jobs:
   version-check:
     name: "VersionCheckNDTensors"
-    uses: "ITensor/ITensorActions/.github/workflows/VersionCheck.yml@v2"
+    uses: "ITensor/ITensorActions/.github/workflows/VersionCheck.yml@v3"
     with:
       subdir: "NDTensors"
       localregistry: "https://github.com/ITensor/ITensorRegistry.git"

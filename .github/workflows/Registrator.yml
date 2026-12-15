@@ -17,5 +17,5 @@ permissions:
 jobs:
   registrator:
     name: "Registrator"
-    uses: "ITensor/ITensorActions/.github/workflows/Registrator.yml@v2"
+    uses: "ITensor/ITensorActions/.github/workflows/Registrator.yml@v3"
     secrets: "inherit"

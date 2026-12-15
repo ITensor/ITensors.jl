@@ -24,20 +24,8 @@ permissions:
 jobs:
   tests:
     name: "Tests"
-    strategy:
-      fail-fast: false
-      matrix:
-        version:
-          - "lts"
-          - "1"
-        os:
-          - "ubuntu-latest"
-          - "macOS-latest"
-          - "windows-latest"
-    uses: "ITensor/ITensorActions/.github/workflows/Tests.yml@v2"
+    uses: "ITensor/ITensorActions/.github/workflows/Tests.yml@v3"
     with:
-      julia-version: "${{ matrix.version }}"
-      os: "${{ matrix.os }}"
       nthreads: 2
       test-args: "base"
       exclude-paths: "NDTensors"

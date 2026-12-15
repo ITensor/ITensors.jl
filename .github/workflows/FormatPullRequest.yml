@@ -12,5 +12,5 @@ permissions:
 jobs:
   format-pull-request:
     name: "FormatPullRequest"
-    uses: "ITensor/ITensorActions/.github/workflows/FormatPullRequest.yml@v2"
+    uses: "ITensor/ITensorActions/.github/workflows/FormatPullRequest.yml@v3"
     secrets: "inherit"
