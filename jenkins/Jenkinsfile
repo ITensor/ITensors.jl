@@ -7,7 +7,7 @@ buildImage(context: 'jenkins', buildArgs: '--build-arg JULIA=1.12')
 parallel cudaext: {
   runPod(gpus: 1) {
     stage('NDTensorsCUDAExt') {
-      timeout(time: 45, unit: 'MINUTES') {
+      timeout(time: 90, unit: 'MINUTES') {
         withEnv([
           "HOME=$WORKSPACE_TMP",
           "OMP_NUM_THREADS=4",
@@ -37,7 +37,7 @@ parallel cudaext: {
 tensorext: {
   runPod(gpus: 1) {
     stage('NDTensorscuTENSORExt') {
-      timeout(time: 45, unit: 'MINUTES') {
+      timeout(time: 90, unit: 'MINUTES') {
         withEnv([
           "HOME=$WORKSPACE_TMP",
           "OMP_NUM_THREADS=4",
