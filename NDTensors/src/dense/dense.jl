@@ -11,7 +11,7 @@ struct Dense{ElT, DataT <: AbstractArray} <: TensorStorage{ElT}
 
     function Dense{ElT, DataT}(data::DataT) where {ElT, DataT <: AbstractArray}
         println("Only Vector-based datatypes are currently supported.")
-        throw(TypeError)
+        return throw(TypeError)
     end
 end
 
